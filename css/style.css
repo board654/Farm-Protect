@@ -1,0 +1,163 @@
+/* Agriculture Theme Reset & Basics */
+* { box-sizing: border-box; font-family: 'Nunito', -apple-system, sans-serif; margin: 0; padding: 0; }
+body { color: #334155; background: #f8fafc; overflow-x: hidden; min-height: 100vh; }
+.hidden { display: none !important; }
+
+/* Warm Natural Background */
+.bg-image {
+    position: fixed; top: 0; left: 0; right: 0; bottom: 0;
+    /* Sunlit agricultural field */
+    background: url('https://images.unsplash.com/photo-1500382017468-9049fed747ef?q=80&w=2689&auto=format&fit=crop') no-repeat center center;
+    background-size: cover;
+    z-index: -2;
+}
+.overlay {
+    position: fixed; top: 0; left: 0; right: 0; bottom: 0;
+    /* Light beige/cream overlay for high legibility and earthy warmth */
+    background: rgba(244, 246, 240, 0.88);
+    z-index: -1;
+}
+
+/* Layout */
+.content-wrapper { max-width: 850px; margin: 40px auto; padding: 0 20px; }
+
+/* Header Elements */
+.agri-header {
+    text-align: center;
+    margin-bottom: 40px;
+    padding: 30px;
+}
+.logo {
+    font-size: 1.8rem; font-weight: 800; margin-bottom: 10px; letter-spacing: 0.5px; color: #166534;
+    display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+}
+.logo i { color: #d97706; font-size: 2rem; }
+.logo span { color: #d97706; }
+.agri-header h1 { 
+    font-size: 2.5rem; margin: 0 0 10px 0; font-weight: 800; 
+    color: #064e3b;
+}
+.agri-header p { font-size: 1.2rem; color: #475569; font-weight: 600; }
+
+/* Earthy Cards */
+.agri-card {
+    background: #ffffff;
+    border-radius: 20px;
+    padding: 40px;
+    margin-bottom: 30px;
+    box-shadow: 0 15px 35px rgba(22, 101, 52, 0.08); /* Soft green shadow */
+    border: 1px solid rgba(22, 101, 52, 0.1);
+    position: relative;
+    overflow: hidden;
+}
+.agri-card::before {
+    content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 6px;
+    background: linear-gradient(90deg, #16a34a, #d97706); /* Green to earthy orange */
+}
+.agri-card h2 { font-size: 1.6rem; margin-bottom: 8px; color: #064e3b; display: flex; align-items: center; gap: 12px; }
+.agri-card h2 i { color: #16a34a; }
+.subtitle { color: #64748b; font-size: 1.05rem; margin-bottom: 25px; line-height: 1.6; }
+
+/* Upload box - Friendly */
+.upload-box {
+    border: 3px dashed #bbf7d0; /* Soft green */
+    background: #f0fdf4; /* Almost white green */
+    border-radius: 16px;
+    padding: 50px 20px;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+.upload-box:hover {
+    border-color: #22c55e;
+    background: #eef1f6;
+    transform: translateY(-2px);
+}
+.drop-zone-content { display: flex; flex-direction: column; align-items: center; gap: 15px; }
+.icon-leaf { font-size: 3.5rem; color: #16a34a; opacity: 0.9; }
+.drop-zone-content h3 { font-size: 1.4rem; color: #064e3b; font-weight: 700; }
+.drop-zone-content span { font-size: 0.95rem; color: #475569; font-weight: 600; background: #e2e8f0; padding: 4px 14px; border-radius: 20px; }
+#preview-single { text-align: center; }
+#preview-single img { 
+    max-width: 100%; max-height: 350px; border-radius: 12px; display: block; margin: 0 auto 20px; 
+    box-shadow: 0 8px 25px rgba(0,0,0,0.15); border: 2px solid #e2e8f0; 
+}
+
+/* Friendly Natural Buttons */
+.primary-btn, .secondary-btn, .remove-btn {
+    cursor: pointer; font-size: 1.15rem; font-weight: 700; border: none; border-radius: 12px;
+    padding: 16px 28px; width: 100%; display: flex; justify-content: center; align-items: center; gap: 12px;
+    transition: all 0.3s ease;
+}
+.action-bar { margin-top: 30px; }
+.primary-btn {
+    background: #16a34a; color: white;
+    box-shadow: 0 8px 20px rgba(22, 163, 74, 0.3);
+}
+.primary-btn:hover:not(:disabled) { background: #15803d; transform: translateY(-2px); box-shadow: 0 12px 25px rgba(22, 163, 74, 0.4); }
+.primary-btn:disabled { background: #cbd5e1; color: #94a3b8; cursor: not-allowed; box-shadow: none; transform: none; }
+
+.secondary-btn { background: #fef3c7; color: #b45309; border: 2px solid #fde68a; }
+.secondary-btn:hover { background: #fde68a; }
+
+.remove-btn { background: #fee2e2; color: #dc2626; width: auto; margin: 0 auto; padding: 10px 24px; font-size: 1rem; border-radius: 8px;}
+.remove-btn:hover { background: #fecaca; }
+
+/* Progress bar */
+.checking-card { text-align: center; }
+.progress-content { padding: 20px 0; }
+.progress-icon { font-size: 4rem; color: #d97706; margin-bottom: 15px; display: inline-block; }
+.progress-track { background: #e2e8f0; border-radius: 20px; height: 12px; overflow: hidden; margin: 25px 0; }
+#progress-bar { background: linear-gradient(90deg, #ca8a04, #16a34a); height: 100%; width: 0%; border-radius: 20px; transition: width 0.4s ease; }
+#progress-text { color: #475569; font-size: 1.15rem; font-weight: 600; }
+
+/* Stats Grid */
+.result-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 20px; margin-top: 30px; }
+.stat-box {
+    background: #f8fafc; border: 1px solid #e2e8f0;
+    padding: 24px; border-radius: 16px; display: flex; flex-direction: column; align-items: flex-start; gap: 15px;
+}
+.stat-icon { width: 50px; height: 50px; border-radius: 14px; display: flex; align-items: center; justify-content: center; font-size: 1.5rem; }
+
+.box-water .stat-icon { background: #dbeafe; color: #2563eb; }
+.box-land .stat-icon { background: #dcfce7; color: #16a34a; }
+.box-warn .stat-icon { background: #fef9c3; color: #ca8a04; }
+.box-acc .stat-icon { background: #f1f5f9; color: #475569; }
+
+.stat-info span { font-size: 0.9rem; color: #64748b; font-weight: 700; display: block; margin-bottom: 5px; }
+.stat-info strong { font-size: 1.8rem; color: #0f172a; font-weight: 800; }
+
+/* Agri Form */
+.agri-form { margin-top: 30px; }
+.form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+.form-group.full-width { grid-column: span 2; }
+.form-group label { display: block; font-weight: 700; color: #334155; margin-bottom: 8px; font-size: 1rem; }
+.input-wrapper { position: relative; display: flex; align-items: center; }
+.input-wrapper i { position: absolute; left: 16px; color: #94a3b8; font-size: 1.1rem; }
+.input-wrapper input, .input-wrapper select {
+    width: 100%; padding: 16px 16px 16px 45px; background: #ffffff; border: 2px solid #e2e8f0;
+    border-radius: 12px; color: #1e293b; font-size: 1.05rem; outline: none; transition: border-color 0.3s;
+}
+.input-wrapper input:focus, .input-wrapper select:focus { border-color: #16a34a; background: #f0fdf4; }
+.calculate-btn { margin-top: 30px; }
+
+/* Refund Box */
+.agri-refund-box { margin-top: 40px; background: #ffffff; border-radius: 20px; border: 2px solid #bbf7d0; overflow: hidden; box-shadow: 0 10px 25px rgba(22, 163, 74, 0.1); }
+.refund-header { padding: 30px; background: #f0fdf4; border-bottom: 2px solid #bbf7d0; text-align: center; }
+#comp-badge { font-size: 1.3rem; color: #15803d; margin-bottom: 15px; display: flex; align-items: center; justify-content: center; gap: 10px; font-weight: 800; }
+.total-refund span { display: block; font-size: 1.1rem; color: #475569; font-weight: 600; margin-bottom: 5px; }
+.total-refund strong { font-size: 3.5rem; color: #064e3b; font-weight: 800; display: block; }
+.refund-body { padding: 30px; }
+.refund-body h4 { font-size: 1.2rem; margin-bottom: 20px; color: #334155; border-bottom: 2px solid #e2e8f0; padding-bottom: 10px; display: flex; align-items: center; gap: 10px; }
+.agri-refund-details { list-style: none; display: grid; grid-template-columns: 1fr 1fr; gap: 15px; }
+.agri-refund-details li { background: #f8fafc; padding: 15px 20px; border-radius: 12px; display: flex; justify-content: space-between; align-items: center; border: 1px solid #e2e8f0; }
+.agri-refund-details .label { font-size: 0.9rem; color: #64748b; font-weight: 700; }
+.agri-refund-details .val { font-size: 1.1rem; color: #0f172a; font-weight: 800; }
+.refund-footer { padding: 20px 30px 30px; }
+
+@media (max-width: 768px) {
+    .form-grid { grid-template-columns: 1fr; }
+    .form-group.full-width { grid-column: span 1; }
+    .agri-refund-details { grid-template-columns: 1fr; }
+    .agri-refund-details li { flex-direction: column; align-items: flex-start; gap: 5px; }
+}

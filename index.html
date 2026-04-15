@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AquaScan Farmer Portal</title>
+    <!-- Friendly, warm font -->
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="bg-image"></div>
+    <div class="overlay"></div>
+
+    <div class="content-wrapper">
+        <header class="agri-header">
+            <div class="logo">
+                <i class="fa-solid fa-wheat-awn"></i> Farm<span>Protect</span>
+            </div>
+            <h1>Water Damage Assessment</h1>
+            <p>Simple satellite analysis to help secure your farm's future.</p>
+        </header>
+
+        <section id="upload-section" class="agri-card">
+            <h2><i class="fa-solid fa-cloud-sun"></i> 1. Check Field Safety</h2>
+            <p class="subtitle">Upload a photo of your field. Our system will check for harmful waterlogging and crop damage.</p>
+            
+            <div class="upload-container">
+                <div class="upload-box single" id="drop-zone-single">
+                    <input type="file" id="input-single" accept="image/*" hidden>
+                    <div class="drop-zone-content">
+                        <i class="fa-solid fa-seedling icon-leaf"></i>
+                        <h3>Tap to Choose Image</h3>
+                        <span>Supports JPG, PNG</span>
+                    </div>
+                    <div id="preview-single" style="display:none;">
+                        <img id="preview-img-single" alt="Preview">
+                        <button class="remove-btn" id="remove-single" type="button"><i class="fa-solid fa-trash"></i> Remove Photo</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Validation elements dynamically used by app.js (hidden) -->
+            <div style="display:none;">
+                <div id="drop-zone-ref"><input type="file" id="input-ref"><div id="preview-ref"><img id="preview-img-ref"><button id="remove-ref"></button></div></div>
+                <div id="drop-zone-cur"><input type="file" id="input-cur"><div id="preview-cur"><img id="preview-img-cur"><button id="remove-cur"></button></div></div>
+                <div id="training-panel"><span id="train-mode"></span><span id="train-mean-rgb"></span><span id="train-std"></span><span id="train-hue"></span><span id="train-threshold"></span><span id="train-sensitivity"></span></div>
+                <input type="range" id="sensitivity-slider"><span id="sensitivity-value"></span>
+                <input type="range" id="noise-filter"><span id="noise-value"></span>
+            </div>
+
+            <div class="action-bar">
+                <button class="primary-btn" id="btn-analyze" disabled>
+                    <i class="fa-solid fa-microscope"></i> Analyze Field Crop
+                </button>
+            </div>
+        </section>
+
+        <!-- Processing area -->
+        <section id="analysis-progress" class="hidden agri-card checking-card">
+             <div class="progress-content">
+                 <i class="fa-solid fa-sun fa-spin progress-icon"></i>
+                 <h2>Processing Field Data...</h2>
+                 <div class="progress-track"><div id="progress-bar"></div></div>
+                 <p id="progress-text">Our system is checking the water levels.</p>
+             </div>
+        </section>
+
+        <!-- Results area -->
+        <section id="results-section" class="hidden agri-card">
+             <div id="results-content" class="hidden">
+                 <h2><i class="fa-solid fa-clipboard-check"></i> Field Health Summary</h2>
+                 <div class="result-stats">
+                     <div class="stat-box box-water">
+                         <div class="stat-icon"><i class="fa-solid fa-water"></i></div>
+                         <div class="stat-info">
+                             <span>Waterlogged</span>
+                             <strong id="stat-waterlog"></strong>
+                         </div>
+                     </div>
+                     <div class="stat-box box-land">
+                         <div class="stat-icon"><i class="fa-solid fa-mountain-sun"></i></div>
+                         <div class="stat-info">
+                             <span>Healthy Dry Land</span>
+                             <strong id="stat-dryland"></strong>
+                         </div>
+                     </div>
+                     <div class="stat-box box-warn">
+                         <div class="stat-icon"><i class="fa-solid fa-triangle-exclamation"></i></div>
+                         <div class="stat-info">
+                             <span>Damage Level</span>
+                             <strong id="stat-damage"></strong>
+                         </div>
+                     </div>
+                     <div class="stat-box box-acc">
+                         <div class="stat-icon"><i class="fa-solid fa-check-double"></i></div>
+                         <div class="stat-info">
+                             <span>Assessment Accuracy</span>
+                             <strong id="stat-accuracy"></strong>
+                         </div>
+                     </div>
+                 </div>
+                 
+                 <!-- Hiding complex charts from normal view -->
+                 <div style="display:none;">
+                     <canvas id="canvas-original"></canvas>
+                     <canvas id="canvas-overlay"></canvas>
+                     <canvas id="canvas-heatmap"></canvas>
+                     <span id="stat-pixels"></span>
+                     <canvas id="gauge-chart"></canvas>
+                     <span id="gauge-label"></span>
+                     <span id="comp-waterlog-value"></span>
+                 </div>
+             </div>
+        </section>
+
+        <!-- Compensation Box -->
+        <section id="compensation-section" class="hidden agri-card">
+            <h2><i class="fa-solid fa-hand-holding-dollar"></i> 2. Apply for Support / Refund</h2>
+            <form id="compensation-form" class="agri-form">
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label>Farmer Name</label>
+                        <div class="input-wrapper">
+                            <i class="fa-solid fa-user"></i>
+                            <input type="text" id="farmer-name" required placeholder="Enter full name">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>Aadhaar / ID Number</label>
+                        <div class="input-wrapper">
+                            <i class="fa-solid fa-id-card"></i>
+                            <input type="text" id="farmer-id" required placeholder="XXXX-XXXX-XXXX">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>Total Land Area (Acres)</label>
+                        <div class="input-wrapper">
+                            <i class="fa-solid fa-ruler-combined"></i>
+                            <input type="number" id="land-area" step="0.1" required placeholder="e.g., 5.5">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>Crop Planted</label>
+                        <div class="input-wrapper">
+                            <i class="fa-solid fa-seedling"></i>
+                            <select id="crop-type" required>
+                                <option value="">Select crop planted</option>
+                                <option value="rice">Rice (Paddy)</option>
+                                <option value="wheat">Wheat</option>
+                                <option value="cotton">Cotton</option>
+                                <option value="sugarcane">Sugarcane</option>
+                                <option value="maize">Maize</option>
+                                <option value="soybean">Soybean</option>
+                                <option value="pulses">Pulses</option>
+                                <option value="vegetables">Vegetables</option>
+                                <option value="other">Other</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-group full-width">
+                        <label>District / Area</label>
+                        <div class="input-wrapper">
+                            <i class="fa-solid fa-location-dot"></i>
+                            <input type="text" id="district" placeholder="Enter your village or district">
+                        </div>
+                    </div>
+                </div>
+                <button type="submit" class="primary-btn calculate-btn" id="btn-calculate-comp">
+                    <i class="fa-solid fa-calculator"></i> Calculate Financial Support
+                </button>
+            </form>
+
+            <div id="comp-placeholder"></div>
+            
+            <div id="comp-result-content" class="hidden agri-refund-box">
+                <div class="refund-header">
+                    <h3 id="comp-badge" class="success"><i class="fa-solid fa-check-circle"></i> Assessment Complete</h3>
+                    <div class="total-refund">
+                        <span>Total Approved Support Fund</span>
+                        <strong id="comp-total-amount">₹0</strong>
+                    </div>
+                </div>
+                
+                <div class="refund-body">
+                    <h4><i class="fa-solid fa-list-check"></i> Details of Calculation</h4>
+                    <ul class="agri-refund-details">
+                        <li><span class="label">Name:</span> <span class="val" id="comp-out-name"></span></li>
+                        <li><span class="label">ID:</span> <span class="val" id="comp-out-id"></span></li>
+                        <li><span class="label">Crop:</span> <span class="val" id="comp-out-crop"></span></li>
+                        <li><span class="label">Total Acres:</span> <span class="val" id="comp-out-area"></span></li>
+                        <li><span class="label">Damaged Area:</span> <span class="val" id="comp-out-affected"></span></li>
+                        <li><span class="label">Severity Level:</span> <span class="val" id="comp-out-damage"></span></li>
+                        <li style="display:none;"><span class="val" id="comp-out-waterlog"></span><span class="val" id="comp-out-rate"></span><span class="val" id="comp-out-total"></span></li>
+                    </ul>
+                </div>
+                <div class="refund-footer">
+                    <button type="button" class="secondary-btn" id="btn-download-report">
+                        <i class="fa-solid fa-download"></i> Download Report / Receipt
+                    </button>
+                </div>
+            </div>
+        </section>
+
+    </div>
+    
+    <canvas id="process-canvas-ref" style="display:none;"></canvas>
+    <canvas id="process-canvas-cur" style="display:none;"></canvas>
+    <script src="js/app.js"></script>
+</body>
+</html>
